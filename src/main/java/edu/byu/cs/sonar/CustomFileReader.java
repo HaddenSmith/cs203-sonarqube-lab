@@ -13,7 +13,7 @@ class CustomFileReader {
     /**
      * The path to the dictionary
      */
-    private String path;
+    private final String path;
 
     /**
      * The sentence that will be constructed
@@ -122,7 +122,9 @@ class CustomFileReader {
      *
      * @return the path to the dictionary
      */
-    private String getPath() { return path; }
+    private String getPath() {
+        return path;
+    }
 
     /**
      * Returns a hash number so this data type can be used for
