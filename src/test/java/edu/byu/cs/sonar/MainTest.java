@@ -10,8 +10,12 @@ class MainTest {
     @Test
     void testMain() {
         String[] args = {"readMe1.txt", "readMe2.txt", "readMe3.txt", "5"};
-
         assertDoesNotThrow(() -> Main.main(args));
+    }
 
+    @Test
+    void testFileNotFound() {
+        String[] args = {"nonexistent.txt", "readMe2.txt", "readMe3.txt", "1"};
+        assertDoesNotThrow(() -> Main.main(args));
     }
 }
