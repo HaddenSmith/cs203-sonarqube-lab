@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
+import java.util.Objects;
 
 /**
  * This is a class that will handle the file reading
@@ -135,7 +136,7 @@ class CustomFileReader {
      */
     @Override
     public int hashCode() {
-        return Integer.parseInt(newSentence) * count * 3;
+        return Objects.hash(newSentence, count, path);
     }
 
     /**
@@ -160,7 +161,7 @@ class CustomFileReader {
      */
     @Override
     public boolean equals(final Object object) {
-        if (object.getClass() != this.getClass()) {
+        if (object == null || object.getClass() != this.getClass()) {
             return false;
         }
 
