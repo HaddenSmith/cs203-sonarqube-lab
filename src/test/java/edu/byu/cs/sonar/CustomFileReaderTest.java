@@ -77,6 +77,12 @@ class CustomFileReaderTest {
     }
 
     @Test
+    void testEqualsDifferentClass() {
+      //noinspection AssertBetweenInconvertibleTypes
+      assertNotEquals("Different object", sut);
+    }
+
+    @Test
     void testHashCode() {
         CustomFileReader other = new CustomFileReader("readMe1.txt");
         assertEquals(sut.hashCode(), other.hashCode());
@@ -84,6 +90,6 @@ class CustomFileReaderTest {
 
     @Test
     void testEqualsNull() {
-      assertNotEquals(null, sut);
+        assertNotEquals(null, sut);
     }
 }
